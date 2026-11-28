@@ -1,0 +1,14 @@
+<?php declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Yireo\CommonViewModels\ViewModel\CurrentCategory;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var CurrentCategory $currentCategoryViewModel */
+$currentCategoryViewModel = $block->getData('current_category_view_model');
+?>
+<div data-testid="cvm-current-category">
+    <span data-testid="cvm-current-category-name"><?= $escaper->escapeHtml($currentCategoryViewModel->getCategoryName()) ?></span>
+</div>

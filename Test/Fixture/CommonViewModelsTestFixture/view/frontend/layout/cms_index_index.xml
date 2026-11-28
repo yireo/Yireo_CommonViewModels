@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block name="cvm-fixture.view-models" template="Yireo_CommonViewModelsTestFixture::view-models.phtml" cacheable="false">
+                <arguments>
+                    <argument name="product_view_model" xsi:type="object">Yireo\CommonViewModels\ViewModel\Product</argument>
+                    <argument name="products_view_model" xsi:type="object">Yireo\CommonViewModels\ViewModel\Products</argument>
+                    <argument name="form_key_view_model" xsi:type="object">Yireo\CommonViewModels\ViewModel\FormKey</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

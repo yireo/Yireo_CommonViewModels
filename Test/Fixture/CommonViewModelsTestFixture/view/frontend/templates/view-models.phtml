@@ -1,0 +1,38 @@
+<?php declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Yireo\CommonViewModels\Factory\ViewModelFactory;
+use Yireo\CommonViewModels\ViewModel\FormKey;
+use Yireo\CommonViewModels\ViewModel\Product;
+use Yireo\CommonViewModels\ViewModel\Products;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelFactory|null $viewModelFactory */
+/** @var Product $productViewModel */
+$productViewModel = $block->getData('product_view_model');
+/** @var Products $productsViewModel */
+$productsViewModel = $block->getData('products_view_model');
+/** @var FormKey $formKeyViewModel */
+$formKeyViewModel = $block->getData('form_key_view_model');
+
+$productViewModel->setProductBySku('cvm-pw-other');
+$search = (string)$block->getRequest()->getParam('q');
+$factoryFormKey = isset($viewModelFactory) ? $viewModelFactory->create(FormKey::class) : null;
+?>
+<div data-testid="cvm-view-models">
+    <span data-testid="cvm-product-name"><?= $escaper->escapeHtml($productViewModel->getName()) ?></span>
+    <span data-testid="cvm-product-sku"><?= $escaper->escapeHtml($productViewModel->getSku()) ?></span>
+    <span data-testid="cvm-form-key"><?= $escaper->escapeHtml($formKeyViewModel->getToken()) ?></span>
+    <?php if ($factoryFormKey instanceof FormKey): ?>
+        <span data-testid="cvm-factory-form-key"><?= $escaper->escapeHtml($factoryFormKey->getToken()) ?></span>
+    <?php endif; ?>
+    <?php if ($search !== ''): ?>
+        <ul data-testid="cvm-search-results">
+            <?php foreach ($productsViewModel->getProductsByName($search, 10, true) as $product): ?>
+                <li data-testid="cvm-search-result"><?= $escaper->escapeHtml($product->getSku()) ?></li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
+</div>

@@ -1,0 +1,18 @@
+{
+    "name": "yireo/magento2-common-view-models-test-fixture",
+    "version": "1.0.0",
+    "description": "Test fixture for Yireo_CommonViewModels: Creates a category and products, and adds ViewModel output to the homepage, for the Playwright tests. Do not install in production.",
+    "type": "magento2-module",
+    "require": {
+        "yireo/magento2-common-view-models": "*"
+    },
+    "license": "OSL-3.0",
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Yireo\\CommonViewModelsTestFixture\\": ""
+        }
+    }
+}

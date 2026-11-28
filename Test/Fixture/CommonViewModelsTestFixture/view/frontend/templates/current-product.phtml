@@ -1,0 +1,25 @@
+<?php declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+use Yireo\CommonViewModels\ViewModel\CurrentCategory;
+use Yireo\CommonViewModels\ViewModel\CurrentProduct;
+use Yireo\CommonViewModels\ViewModel\Product;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var Product $productViewModel */
+$productViewModel = $block->getData('product_view_model');
+/** @var CurrentProduct $currentProductViewModel */
+$currentProductViewModel = $block->getData('current_product_view_model');
+/** @var CurrentCategory $currentCategoryViewModel */
+$currentCategoryViewModel = $block->getData('current_category_view_model');
+
+$productViewModel->setProductBySku('cvm-pw-other');
+?>
+<div data-testid="cvm-current-product">
+    <span data-testid="cvm-current-product-name"><?= $escaper->escapeHtml($currentProductViewModel->getName()) ?></span>
+    <span data-testid="cvm-current-product-sku"><?= $escaper->escapeHtml($currentProductViewModel->getSku()) ?></span>
+    <span data-testid="cvm-current-category-name"><?= $escaper->escapeHtml($currentCategoryViewModel->getCategoryName()) ?></span>
+    <span data-testid="cvm-shared-product-sku"><?= $escaper->escapeHtml($productViewModel->getSku()) ?></span>
+</div>
