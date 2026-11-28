@@ -6,6 +6,7 @@ namespace Yireo\CommonViewModels\ViewModel;
 use Magento\Catalog\Api\CategoryRepositoryInterface;
 use Magento\Catalog\Api\Data\CategoryInterface;
 use Magento\Catalog\Model\Product;
+use Magento\Framework\App\Request\Http as HttpRequest;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
@@ -52,7 +53,17 @@ class CurrentCategory implements ArgumentInterface
      */
     private function getCategoryFromRequest(): CategoryInterface
     {
-        return $this->loadValidCategory((int)$this->request->getParam('category'));
+        $paramName = $this->isCategoryPage() ? 'id' : 'category';
+        return $this->loadValidCategory((int)$this->request->getParam($paramName));
+    }
+
+    /**
+     * @return bool
+     */
+    private function isCategoryPage(): bool
+    {
+        return $this->request instanceof HttpRequest
+            && $this->request->getFullActionName() === 'catalog_category_view';
     }
 
     /**
