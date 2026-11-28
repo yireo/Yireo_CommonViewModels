@@ -5,11 +5,11 @@ namespace Yireo\CommonViewModels\Test\Integration\Factory;
 
 use InvalidArgumentException;
 use Magento\Framework\DataObject;
-use Magento\Framework\ObjectManagerInterface;
 use Magento\TestFramework\Helper\Bootstrap;
 use PHPUnit\Framework\TestCase;
 use Yireo\CommonViewModels\Factory\ViewModelFactory;
 use Yireo\CommonViewModels\ViewModel\FormKey;
+use Yireo\CommonViewModels\ViewModel\Product;
 
 class ViewModelFactoryTest extends TestCase
 {
@@ -18,31 +18,32 @@ class ViewModelFactoryTest extends TestCase
      */
     public function testIfViewModelIsCreated(): void
     {
-        $factory = Bootstrap::getObjectManager()->get(ViewModelFactory::class);
-        $this->assertInstanceOf(FormKey::class, $factory->create(FormKey::class));
+        $this->assertInstanceOf(FormKey::class, $this->getFactory()->create(FormKey::class));
     }
 
     /**
      * @return void
      */
-    public function testIfNonViewModelIsRejectedBeforeInstantiation(): void
+    public function testIfNewInstanceIsCreatedEveryTime(): void
     {
-        $objectManager = $this->createMock(ObjectManagerInterface::class);
-        $objectManager->expects($this->never())->method('create');
-
-        $this->expectException(InvalidArgumentException::class);
-        (new ViewModelFactory($objectManager))->create(DataObject::class);
+        $factory = $this->getFactory();
+        $this->assertNotSame($factory->create(Product::class), $factory->create(Product::class));
     }
 
     /**
      * @return void
      */
-    public function testIfUnknownClassIsRejected(): void
+    public function testIfNonViewModelIsRejected(): void
     {
-        $objectManager = $this->createMock(ObjectManagerInterface::class);
-        $objectManager->expects($this->never())->method('create');
-
         $this->expectException(InvalidArgumentException::class);
-        (new ViewModelFactory($objectManager))->create('Yireo\CommonViewModels\DoesNotExist');
+        $this->getFactory()->create(DataObject::class);
+    }
+
+    /**
+     * @return ViewModelFactory
+     */
+    private function getFactory(): ViewModelFactory
+    {
+        return Bootstrap::getObjectManager()->get(ViewModelFactory::class);
     }
 }

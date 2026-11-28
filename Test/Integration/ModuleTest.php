@@ -33,4 +33,17 @@ class ModuleTest extends TestCase
         $moduleList = $objectManager->create(ModuleList::class);
         $this->assertTrue($moduleList->has('Yireo_CommonViewModels'));
     }
+
+    /**
+     * Test if the module is loaded after its dependencies
+     */
+    public function testIfModuleIsLoadedAfterDependencies()
+    {
+        $objectManager = Bootstrap::getObjectManager();
+        $moduleNames = $objectManager->create(ModuleList::class)->getNames();
+        $position = array_search('Yireo_CommonViewModels', $moduleNames, true);
+        $this->assertIsInt($position);
+        $this->assertLessThan($position, array_search('Magento_Catalog', $moduleNames, true));
+        $this->assertLessThan($position, array_search('Magento_Store', $moduleNames, true));
+    }
 }

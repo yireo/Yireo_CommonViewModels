@@ -8,6 +8,7 @@ use Magento\Catalog\Api\Data\ProductInterface;
 use Magento\Catalog\Model\Product\Attribute\Source\Status;
 use Magento\Catalog\Model\Product\Visibility;
 use Magento\Catalog\Test\Fixture\Product as ProductFixture;
+use Magento\Store\Test\Fixture\Website as WebsiteFixture;
 use Magento\TestFramework\Fixture\DataFixture;
 use Magento\TestFramework\Helper\Bootstrap;
 use PHPUnit\Framework\TestCase;
@@ -84,6 +85,38 @@ class ProductsTest extends TestCase
         $this->assertSame(['cvm-plain'], $this->getSkus($viewModel->getProductsByName('%m_plain%', 10)));
         $this->assertSame([], $this->getSkus($viewModel->getProductsByName('m_plain', 10, true)));
         $this->assertSame(['cvm-plain'], $this->getSkus($viewModel->getProductsSku('plain', 10, true)));
+    }
+
+    /**
+     * @return void
+     */
+    #[
+        DataFixture(WebsiteFixture::class, as: 'website'),
+        DataFixture(ProductFixture::class, ['sku' => 'cvm-website-default', 'name' => 'Cvm website default']),
+        DataFixture(ProductFixture::class, [
+            'sku' => 'cvm-website-other',
+            'name' => 'Cvm website other',
+            'extension_attributes' => ['website_ids' => ['$website.id$']]
+        ])
+    ]
+    public function testIfProductsOfOtherWebsiteAreNotReturned(): void
+    {
+        $skus = $this->getSkus($this->getViewModel()->getProductsByName('Cvm website %'));
+        $this->assertSame(['cvm-website-default'], $skus);
+    }
+
+    /**
+     * @return void
+     */
+    #[
+        DataFixture(ProductFixture::class, ['sku' => 'cvm-sku-a1']),
+        DataFixture(ProductFixture::class, ['sku' => 'cvm-sku-a2']),
+        DataFixture(ProductFixture::class, ['sku' => 'cvm-sku-b1'])
+    ]
+    public function testIfSkuSearchWorks(): void
+    {
+        $skus = $this->getSkus($this->getViewModel()->getProductsSku('cvm-sku-a%'));
+        $this->assertSame(['cvm-sku-a1', 'cvm-sku-a2'], $skus);
     }
 
     /**
