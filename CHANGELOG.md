@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 10 December 2026
+### Fixed
+- CurrentCategory always returned 'Unknown category' on real category pages, because it only read the `category` request parameter instead of the `id` parameter
+- CurrentProduct shared the Product ViewModel instance, so initializing it overwrote a product that a template had set on the Product ViewModel of the same page
+
 ## [0.1.0] - 25 November 2026
 ### Added
 - ViewModel factory, available as `$viewModelFactory` in frontend templates, to create ViewModels from within a template
